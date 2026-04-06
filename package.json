@@ -1,0 +1,24 @@
+{
+  "name": "backend-assessment",
+  "version": "1.0.0",
+  "description": "Microservice-Based Wallet System with NestJS, gRPC, Prisma, and PostgreSQL",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:user": "npm run build -w apps/user-service",
+    "build:wallet": "npm run build -w apps/wallet-service",
+    "build:gateway": "npm run build -w apps/api-gateway",
+    "start:user": "npm run start:dev -w apps/user-service",
+    "start:wallet": "npm run start:dev -w apps/wallet-service",
+    "start:gateway": "npm run start:dev -w apps/api-gateway",
+    "db:migrate": "prisma migrate dev --schema=packages/prisma/schema.prisma",
+    "db:generate": "prisma generate --schema=packages/prisma/schema.prisma",
+    "db:studio": "prisma studio --schema=packages/prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3"
+  }
+}

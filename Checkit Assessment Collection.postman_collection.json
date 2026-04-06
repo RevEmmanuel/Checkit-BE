@@ -1,0 +1,845 @@
+{
+  "info": {
+    "_postman_id": "954e6771-3bd9-44e7-9579-3d2a6170e73e",
+    "name": "Checkit Assessment Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "24879226",
+    "_collection_link": "https://go.postman.co/collection/24879226-954e6771-3bd9-44e7-9579-3d2a6170e73e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"john@example.com\",\n    \"name\": \"John Doe\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{checkit_api_gateway_base_url}}/users",
+              "host": [
+                "{{checkit_api_gateway_base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"john@example.com\",\n    \"name\": \"John Doe\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{checkit_api_gateway_base_url}}/users",
+                  "host": [
+                    "{{checkit_api_gateway_base_url}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "283"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"11b-so4SeJt2EEuwMgKr9BcXIxk+1aw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 06 Apr 2026 10:57:09 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"8394a910-a49e-4c26-a3ee-cccf094f6354\",\n    \"email\": \"john@example.com\",\n    \"name\": \"John Doe\",\n    \"createdAt\": \"2026-04-06T10:57:09.350Z\",\n    \"wallet\": {\n        \"id\": \"de6abe85-d822-4231-aad4-0f85b0d2d177\",\n        \"userId\": \"8394a910-a49e-4c26-a3ee-cccf094f6354\",\n        \"balance\": 0,\n        \"createdAt\": \"2026-04-06T10:57:09.383Z\"\n    }\n}"
+            },
+            {
+              "name": "Existing Email Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"john@example.com\",\n    \"name\": \"John Doe\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{checkit_api_gateway_base_url}}/users",
+                  "host": [
+                    "{{checkit_api_gateway_base_url}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "61"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3d-fRhH6EuTqF95APM+0v1W6yrYftM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 06 Apr 2026 11:00:48 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"User with email john@example.com already exists\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get User By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{checkit_api_gateway_base_url}}/users/{userId}",
+              "host": [
+                "{{checkit_api_gateway_base_url}}"
+              ],
+              "path": [
+                "users",
+                "{userId}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{checkit_api_gateway_base_url}}/users/8394a910-a49e-4c26-a3ee-cccf094f6354",
+                  "host": [
+                    "{{checkit_api_gateway_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "8394a910-a49e-4c26-a3ee-cccf094f6354"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "129"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"81-13Y0vQs4QSbXe8SgbmWwYDeIa4k\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 06 Apr 2026 10:57:25 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"8394a910-a49e-4c26-a3ee-cccf094f6354\",\n    \"email\": \"john@example.com\",\n    \"name\": \"John Doe\",\n    \"createdAt\": \"2026-04-06T10:57:09.350Z\"\n}"
+            },
+            {
+              "name": "Not Found Error",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{checkit_api_gateway_base_url}}/users/7efd1664-08d0-4402-a7c6-407799ca4484",
+                  "host": [
+                    "{{checkit_api_gateway_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "7efd1664-08d0-4402-a7c6-407799ca4484"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "73"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"49-z+n/2k+ATDlmuNq6T2TKhM9xF30\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 06 Apr 2026 11:01:35 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"User with id 7efd1664-08d0-4402-a7c6-407799ca4484 not found\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wallet",
+      "item": [
+        {
+          "name": "Create Wallet",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{checkit_api_gateway_base_url}}/wallets/create",
+              "host": [
+                "{{checkit_api_gateway_base_url}}"
+              ],
+              "path": [
+                "wallets",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wallet",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{checkit_api_gateway_base_url}}/wallets/{userId}",
+              "host": [
+                "{{checkit_api_gateway_base_url}}"
+              ],
+              "path": [
+                "wallets",
+                "{userId}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{checkit_api_gateway_base_url}}/wallets/8394a910-a49e-4c26-a3ee-cccf094f6354",
+                  "host": [
+                    "{{checkit_api_gateway_base_url}}"
+                  ],
+                  "path": [
+                    "wallets",
+                    "8394a910-a49e-4c26-a3ee-cccf094f6354"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "144"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"90-NqYavMYTAEGIjRYhn6GNEDQrI20\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 06 Apr 2026 11:02:48 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"de6abe85-d822-4231-aad4-0f85b0d2d177\",\n    \"userId\": \"8394a910-a49e-4c26-a3ee-cccf094f6354\",\n    \"balance\": 0,\n    \"createdAt\": \"2026-04-06T10:57:09.383Z\"\n}"
+            },
+            {
+              "name": "Not Found Error",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{checkit_api_gateway_base_url}}/wallets/de6abe85-d822-4231-aad4-0f85b0d2d177",
+                  "host": [
+                    "{{checkit_api_gateway_base_url}}"
+                  ],
+                  "path": [
+                    "wallets",
+                    "de6abe85-d822-4231-aad4-0f85b0d2d177"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "76"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4c-T2RUkwevA2/MupU/B70ehPbs69g\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 06 Apr 2026 11:03:11 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Wallet not found for user de6abe85-d822-4231-aad4-0f85b0d2d177\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Credit Wallet",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"amount\": 100.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{checkit_api_gateway_base_url}}/wallets/{userId}/credit",
+              "host": [
+                "{{checkit_api_gateway_base_url}}"
+              ],
+              "path": [
+                "wallets",
+                "{userId}",
+                "credit"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"amount\": 100.00\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{checkit_api_gateway_base_url}}/wallets/8394a910-a49e-4c26-a3ee-cccf094f6354/credit",
+                  "host": [
+                    "{{checkit_api_gateway_base_url}}"
+                  ],
+                  "path": [
+                    "wallets",
+                    "8394a910-a49e-4c26-a3ee-cccf094f6354",
+                    "credit"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "146"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"92-X3Gv8rvH97jTBwogBdhwmFMwLU0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 06 Apr 2026 11:04:29 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "{\n    \"id\": \"de6abe85-d822-4231-aad4-0f85b0d2d177\",\n    \"userId\": \"8394a910-a49e-4c26-a3ee-cccf094f6354\",\n    \"balance\": 100.00,\n    \"createdAt\": \"2026-04-06T10:57:09.383Z\"\n}"
+            },
+            {
+              "name": "Not Found",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"amount\": 100.00\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{checkit_api_gateway_base_url}}/wallets/de6abe85-d822-4231-aad4-0f85b0d2d177/credit",
+                  "host": [
+                    "{{checkit_api_gateway_base_url}}"
+                  ],
+                  "path": [
+                    "wallets",
+                    "de6abe85-d822-4231-aad4-0f85b0d2d177",
+                    "credit"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "76"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4c-T2RUkwevA2/MupU/B70ehPbs69g\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 06 Apr 2026 11:05:12 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Wallet not found for user de6abe85-d822-4231-aad4-0f85b0d2d177\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Debit Wallet",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"amount\": 100.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{checkit_api_gateway_base_url}}/wallets/{userId}/debit",
+              "host": [
+                "{{checkit_api_gateway_base_url}}"
+              ],
+              "path": [
+                "wallets",
+                "{userId}",
+                "debit"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"amount\": 50.00\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{checkit_api_gateway_base_url}}/wallets/8394a910-a49e-4c26-a3ee-cccf094f6354/debit",
+                  "host": [
+                    "{{checkit_api_gateway_base_url}}"
+                  ],
+                  "path": [
+                    "wallets",
+                    "8394a910-a49e-4c26-a3ee-cccf094f6354",
+                    "debit"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "145"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"91-Vn6tE5I3hxk6rJn4/epGnyXZaio\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 06 Apr 2026 11:05:47 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"de6abe85-d822-4231-aad4-0f85b0d2d177\",\n    \"userId\": \"8394a910-a49e-4c26-a3ee-cccf094f6354\",\n    \"balance\": 50.00,\n    \"createdAt\": \"2026-04-06T10:57:09.383Z\"\n}"
+            },
+            {
+              "name": "Not Found Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"amount\": 50.00\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{checkit_api_gateway_base_url}}/wallets/de6abe85-d822-4231-aad4-0f85b0d2d177/debit",
+                  "host": [
+                    "{{checkit_api_gateway_base_url}}"
+                  ],
+                  "path": [
+                    "wallets",
+                    "de6abe85-d822-4231-aad4-0f85b0d2d177",
+                    "debit"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "76"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4c-T2RUkwevA2/MupU/B70ehPbs69g\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 06 Apr 2026 11:06:39 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Wallet not found for user de6abe85-d822-4231-aad4-0f85b0d2d177\"\n}"
+            },
+            {
+              "name": "Validation Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"amount\": 100.00\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{checkit_api_gateway_base_url}}/wallets/invalid-id/debit",
+                  "host": [
+                    "{{checkit_api_gateway_base_url}}"
+                  ],
+                  "path": [
+                    "wallets",
+                    "invalid-id",
+                    "debit"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "50"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"32-lYCvRayyT5vE/1eTCFu81cDVPtU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 06 Apr 2026 11:13:19 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Validation failed (uuid is expected)\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "checkit_api_gateway_base_url",
+      "value": ""
+    }
+  ]
+}
